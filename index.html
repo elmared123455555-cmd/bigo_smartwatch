@@ -5,100 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BIGO Smartwatch</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: sans-serif; }
-body { min-height:100vh; background: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200') center/cover no-repeat; display:flex; align-items:center; justify-content:center; padding:20px; }
-body::before { content:''; position:fixed; inset:0; background: rgba(0,0,0,0.65); }
-.card { position:relative; z-index:1; background: rgba(255,255,255,0.95); border-radius:24px; padding:25px; text-align:center; max-width:380px; width:100%; }
-h1 { font-size:22px; margin-bottom:5px; }
-p { color:#666; font-size:14px; margin-bottom:15px; }
-.watch { width:260px; height:260px; margin:0 auto 15px; border-radius:50%; background:#111; border:10px solid #222; box-shadow:0 0 0 4px #00d2ff, 0 15px 30px rgba(0,0,0,0.4); position:relative; color:white; }
-.watch-face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-#clock { font-size:42px; font-weight:bold; letter-spacing:2px; }
-#date { font-size:14px; color:#00d2ff; margin-top:5px; }
-#utc { font-size:12px; color:#aaa; margin-top:8px; }
-.dot { width:10px; height:10px; background:#00d2ff; border-radius:50%; margin-top:10px; animation: blink 1s infinite; }
-@keyframes blink { 50% { opacity:0.2; } }
-
-/* منطقة الشعارات */
-.logos { display:flex; justify-content:center; align-items:center; gap:15px; margin:10px 0; background:#fff; padding:10px; border-radius:14px; border:1px solid #eee; }
-.logo-box { text-align:center; }
-.logo-box small { display:block; font-size:11px; color:#888; margin-top:4px; }
-
-/* العلم بيرفرف */
-.flag {
-  width:110px; height:60px;
-  background:#F40000;
-  color:#fff;
-  display:flex; align-items:center; justify-content:center;
-  font-family: 'Brush Script MT', cursive;
-  font-size:22px; font-weight:bold; font-style:italic;
-  border-radius:4px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-  animation: wave 1.8s ease-in-out infinite;
-  transform-origin: left center;
-}
-@keyframes wave {
-  0%,100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); }
-  25% { transform: perspective(200px) rotateY(12deg) skewY(2deg); }
-  50% { transform: perspective(200px) rotateY(-8deg) skewY(-2deg); }
-  75% { transform: perspective(200px) rotateY(6deg) skewY(1deg); }
-}
-.pi-logo {
-  width:60px; height:60px; background:#ffbf00; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-size:32px; font-weight:bold; color:#6b2f9b;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-  animation: float 2s ease-in-out infinite;
-}
-@keyframes float { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
-
-.price { background:#f0f9ff; padding:12px; border-radius:14px; font-size:18px; font-weight:bold; margin:10px 0; }
-.price span { color:#0a7cff; }
-.btn { display:block; background:#000; color:#fff; padding:13px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:10px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{min-height:100vh;background:url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200') center/cover;padding:15px}
+body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,.6)}
+.card{position:relative;z-index:1;background:rgba(255,255,255,.96);border-radius:26px;padding:20px;text-align:center;max-width:390px;width:100%;margin:0 auto 15px}
+h1{font-size:22px} p{color:#666;font-size:13px;margin:5px 0 12px}
+.watch{width:300px;height:360px;margin:0 auto;background:#000;border-radius:36px;border:8px solid #111;overflow:hidden;position:relative;color:#fff;box-shadow:0 0 0 3px #00d2ff,0 15px 30px rgba(0,0,0,.4)}
+.top-img{height:105px;position:relative;background:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600') center/cover}
+.top-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1),rgba(0,0,0,.55))}
+.coke-top{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:2;background:#F40000;color:#fff;padding:2px 10px;border-radius:6px;font-family:'Brush Script MT',cursive;font-style:italic;font-weight:bold;font-size:16px}
+.run-label{position:absolute;bottom:4px;right:8px;z-index:2;font-size:10px;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:10px}
+.clock-box{padding:8px 0 2px}
+#clock{font-size:36px;font-weight:900}
+#date{font-size:12px;color:#00d2ff}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 10px}
+.stat{background:#1a1a1a;border-radius:12px;padding:6px 2px}.stat b{display:block;font-size:14px}.stat span{font-size:10px;color:#aaa}
+.coins{display:flex;justify-content:center;gap:8px;padding:0 10px}.coin{flex:1;background:#1a1a1a;border-radius:10px;padding:5px;font-size:11px}.coin b{color:#ffbf00}.coin span{color:#00ff88}
+.logos-in{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;background:rgba(255,255,255,.95);margin:0 10px;padding:5px;border-radius:12px}
+.flag{width:70px;height:32px;object-fit:contain;animation:wave 1.6s ease-in-out infinite;transform-origin:left center}
+@keyframes wave{0%,100%{transform:perspective(200px) rotateY(0deg)}25%{transform:perspective(200px) rotateY(14deg)}50%{transform:perspective(200px) rotateY(-10deg)}75%{transform:perspective(200px) rotateY(8deg)}}
+.pi-img{width:32px;height:32px;object-fit:contain}
+.price-box{background:#f0f9ff;padding:10px;border-radius:14px;font-weight:bold;margin-top:12px}.price-box span{color:#0a7cff}
+.btn{display:block;background:#000;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px}
+.panel{background:#fff;border-radius:20px;padding:18px;max-width:390px;width:100%;margin:0 auto 15px;position:relative;z-index:1;text-align:right}
+.panel h2{font-size:18px;margin-bottom:5px}.panel p{font-size:13px;color:#666;margin-bottom:10px}
+input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px}
+.btn2{width:100%;background:#6b2f9b;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-green{background:#00a651}.btn-red{background:#e11d48}
+.item{background:#f8f8f8;border-radius:12px;padding:10px;margin-top:10px;display:flex;gap:10px;align-items:center}
+.item img{width:50px;height:50px;object-fit:cover;border-radius:10px}
+.item small{color:#888}.badge{background:#ffbf00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <div class="card">
-  <h1>BIGO Smartwatch ⌚</h1>
-  <p>ساعتك الرياضية الذكية - بتوقيت العالم</p>
-
-  <div class="watch">
-    <div class="watch-face">
-      <div id="clock">00:00:00</div>
-      <div id="date">--</div>
-      <div id="utc">UTC - التوقيت العالمي</div>
-      <div class="dot"></div>
-    </div>
+<h1>BIGO Smartwatch ⌚</h1>
+<p>ساعتك الرياضية الذكية - شغالة بجد</p>
+<div class="watch">
+  <div class="top-img"><div class="coke-top">Coca-Cola</div><div class="run-label">🏃 شاب و فتاة بيجروا</div></div>
+  <div class="clock-box"><div id="clock">12:45:30</div><div id="date">Thu 26 Nov 2026</div></div>
+  <div class="stats">
+    <div class="stat"><b id="dist">5.20 KM</b><span>🏃 المسافة</span></div>
+    <div class="stat"><b id="speed">8.5 km/h</b><span>⚡ السرعة</span></div>
+    <div class="stat"><b id="cal">342 Kcal</b><span>🔥 السعرات</span></div>
+    <div class="stat"><b>❤️ 128 bpm</b><span>نبض القلب</span></div>
+    <div class="stat"><b id="batt">87%</b><span>🔋 البطارية</span></div>
+    <div class="stat"><b>12,450</b><span>👟 الخطوات</span></div>
   </div>
-
-  <!-- الشعارات -->
-  <div class="logos">
-    <div class="logo-box">
-      <div class="flag">Coca-Cola</div>
-      <small>شريك رسمي</small>
-    </div>
-    <div style="font-size:22px; color:#ccc;">×</div>
-    <div class="logo-box">
-      <div class="pi-logo">π</div>
-      <small>الدفع بـ Pi</small>
-    </div>
+  <div class="coins"><div class="coin">Pi <b>0.054625 $</b></div><div class="coin">BTC <span>87,432 $</span></div></div>
+  <div class="logos-in">
+    <img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola">
+    <span style="color:#999">×</span>
+    <img class="pi-img" src="https://cryptologos.cc/logos/pi-network-pi-logo.png?v=040" alt="Pi">
   </div>
+</div>
+<div class="price-box">سعر Pi الآن: <span>0.054625 $</span></div>
+<a class="btn" href="#">اطلب الآن</a>
+</div>
 
-  <div class="price">سعر Pi الآن: <span>0.054625 $</span></div>
-  <a class="btn" href="#">اطلب الآن</a>
+<!-- الخيار 1: مطورين الواجهات -->
+<div class="panel">
+<h2>🧑‍💻 مطورين الواجهات</h2>
+<p>ارفع واجهتك، هتروح للمراجعة، لو اتوافق عليها هتنزل للبيع.</p>
+<input id="devName" placeholder="اسمك كمطور">
+<input id="faceName" placeholder="اسم الواجهة - مثال: Runner Pro">
+<input id="facePrice" placeholder="سعر الواجهة بالـ Pi - مثال: 2 Pi">
+<input type="file" id="faceImg" accept="image/*">
+<button class="btn2" onclick="submitFace()">إرسال للمراجعة 📤</button>
+</div>
+
+<!-- لوحة المراجعة -->
+<div class="panel" style="border:2px dashed #6b2f9b">
+<h2>🔐 لوحة المراجعة - انت بس</h2>
+<p>انت بس اللي توافق او ترفض.</p>
+<div id="adminList"><p style="color:#999">مفيش حاجة مستنية المراجعة</p></div>
+<h3 style="margin-top:15px;font-size:15px">🛍️ المتجر - الواجهات المعتمدة</h3>
+<div id="storeList"><p style="color:#999">لسه مفيش واجهات معتمدة</p></div>
 </div>
 
 <script>
-function updateClock(){
-  const now = new Date();
-  let h = String(now.getUTCHours()).padStart(2,'0');
-  let m = String(now.getUTCMinutes()).padStart(2,'0');
-  let s = String(now.getUTCSeconds()).padStart(2,'0');
-  document.getElementById('clock').textContent = h + ':' + m + ':' + s;
-  document.getElementById('date').textContent = now.toUTCString().slice(0,16);
+let dist=5.20, cal=342;
+function tick(){
+  const now=new Date();
+  document.getElementById('clock').textContent=String(now.getUTCHours()).padStart(2,'0')+':'+String(now.getUTCMinutes()).padStart(2,'0')+':'+String(now.getUTCSeconds()).padStart(2,'0');
+  document.getElementById('date').textContent=now.toUTCString().slice(0,16);
+  dist+=0.001; cal+=0.2;
+  document.getElementById('dist').textContent=dist.toFixed(2)+' KM';
+  document.getElementById('cal').textContent=Math.floor(cal)+' Kcal';
+  document.getElementById('speed').textContent=(8.2+Math.random()*0.8).toFixed(1)+' km/h';
 }
-updateClock();
-setInterval(updateClock, 1000);
+tick(); setInterval(tick,1000);
+
+let pendingFaces=[], approvedFaces=[];
+function submitFace(){
+  let name=document.getElementById('devName').value||'مطور';
+  let face=document.getElementById('faceName').value||'واجهة جديدة';
+  let price=document.getElementById('facePrice').value||'1 Pi';
+  let file=document.getElementById('faceImg').files[0];
+  let img=file?URL.createObjectURL(file):'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200';
+  let id=Date.now();
+  pendingFaces.push({id,name,face,price,img});
+  renderAdmin();
+  alert('تم الإرسال للمراجعة ✅ مستني تأكيدك');
+}
+function renderAdmin(){
+  let html='';
+  pendingFaces.forEach(f=>{
+    html+=`<div class="item"><img src="${f.img}"><div style="flex:1"><b>${f.face}</b><br><small>${f.name} - ${f.price}</small><br><span class="badge">⏳ مستني المراجعة</span></div><button class="btn2 btn-green" style="width:auto;padding:8px 12px" onclick="approveFace(${f.id})">موافقة ✅</button><button class="btn2 btn-red" style="width:auto;padding:8px 12px" onclick="rejectFace(${f.id})">رفض ❌</button></div>`;
+  });
+  document.getElementById('adminList').innerHTML=html||'<p style="color:#999">مفيش حاجة مستنية المراجعة</p>';
+}
+function approveFace(id){
+  let f=pendingFaces.find(x=>x.id==id); pendingFaces=pendingFaces.filter(x=>x.id!=id); approvedFaces.push(f); renderAdmin();
+  document.getElementById('storeList').innerHTML=approvedFaces.map(x=>`<div class="item"><img src="${x.img}"><div style="flex:1"><b>${x.face}</b><br><small>${x.name} - ${x.price}</small></div><button class="btn2" style="width:auto">اشتري 🛒</button></div>`).join('');
+}
+function rejectFace(id){ pendingFaces=pendingFaces.filter(x=>x.id!=id); renderAdmin(); alert('تم الرفض'); }
+renderAdmin();
 </script>
 </body>
 </html>
