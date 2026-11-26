@@ -3,56 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIGO Smartwatch - متجر الواجهات</title>
+<title>BIGO X1 - Coca-Cola X Pi X OKX</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#f2f2f2}
-.header{background:#000;color:#fff;padding:16px;text-align:center}
-.header h1{margin:0;font-size:20px}.header p{margin:5px 0 0;color:#aaa;font-size:13px}
-.container{max-width:500px;margin:auto;padding:12px}
-.panel{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.face-card{background:#f9f9f9;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
-.face-card img{width:70px;height:70px;border-radius:12px;object-fit:cover}
+.container{max-width:520px;margin:auto;padding:12px}
+.panel{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .btn{padding:10px 14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 .btn-buy{background:#6b2f9b;color:#fff}
 input,textarea{font-family:inherit}
+.face-card{background:#f9f9f9;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;direction:rtl;text-align:right}
+.face-card img{width:70px;height:70px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#ddd}
 </style>
 </head>
 <body>
 
-<div class="header"><h1>⌚ BIGO Smartwatch</h1><p>واجهات ساعة ذكية - ادفع بـ Pi أو اتفرج + كومنت مجاني</p></div>
+<!-- ===== HERO - Bigo X1 + Coca-Cola ===== -->
+<div style="position:relative;background:#111;color:#fff;overflow:hidden">
+<img src="bigo-x1-hero.jpg" onerror="this.src='https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800'" style="width:100%;height:420px;object-fit:cover;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 40%, rgba(0,0,0,.25));display:flex;flex-direction:column;align-items:center;padding-top:16px;text-align:center">
+<div style="display:flex;gap:16px;font-size:12px;color:#eee;align-items:center"><span>Home</span><span>About</span><img src="https://1000logos.net/wp-content/uploads/2021/05/Coca-Cola-logo.png" style="height:30px;background:#fff;padding:3px 8px;border-radius:20px"><span>Luxury</span><span>Pricing</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.3)"><img src="https://1000logos.net/wp-content/uploads/2021/05/Coca-Cola-logo.png" style="height:20px;background:#fff;padding:2px 6px;border-radius:12px"><span style="font-size:12px;font-weight:bold">X</span><span style="font-size:12px;font-weight:bold">BIGO X1</span><span style="font-size:10px;color:#ffcccc">• برعاية Coca-Cola</span></div>
+<p style="margin:22px 0 6px;font-size:11px;letter-spacing:2px;color:#ddd">SYNERGY X1 & HERA COLLECTION</p>
+<h1 style="margin:0 10px;font-size:26px;line-height:1.3;font-weight:800">Explore the Bigo Luxury<br>Gym Watch Series.</h1>
+<p style="margin:8px 0 12px;font-size:14px;color:#eee">Precision & Style for Every Athlete.</p>
+<div style="display:flex;gap:8px"><button onclick="document.getElementById('watchLive').scrollIntoView({behavior:'smooth'})" style="background:#fff;color:#000;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer">Bigo X1</button><button onclick="document.getElementById('watchLive').scrollIntoView({behavior:'smooth'})" style="background:rgba(255,255,255,.25);color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer">Synergy Hera</button></div>
+<p style="margin:10px 0 0;font-size:11px;background:#E61A27;color:#fff;padding:6px 12px;border-radius:20px">🥤 اتفرج على اعلان Coca-Cola دقيقتين + كومنت = خد الواجهة ببلاش</p>
+</div>
+<div style="position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><span style="background:#fff;color:#000;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold">⌚ Bigo X1 - 124 bpm - 8,450 steps</span><span style="background:#f5d5c5;color:#000;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold">🌸 Synergy Hera - 115 bpm</span></div>
+</div>
+
 <div class="container">
 
-<!-- ===== المتجر ===== -->
-<div class="panel">
-<h2 style="margin:0 0 10px">🛍️ واجهات الساعة</h2>
-<div id="facesList"></div>
+<!-- ===== الساعة Live - شعار الشركة + Pi + OKX جوة الساعة ===== -->
+<div class="panel" id="watchLive" style="text-align:center;background:#111;color:#fff">
+<h2 style="margin:0">⌚ واجهة Bigo X1 - Live</h2>
+<p style="font-size:12px;color:#aaa">شعار الشركة المعلنة + Pi + أسعار OKX جوة الساعة</p>
+<div style="width:260px;height:260px;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 30% 30%, #2a2a2a, #000);border:8px solid #222;position:relative;overflow:hidden">
+<img src="https://1000logos.net/wp-content/uploads/2021/05/Coca-Cola-logo.png" style="position:absolute;top:26px;left:50%;transform:translateX(-50%);width:90px;background:#fff;padding:4px 10px;border-radius:20px">
+<div style="position:absolute;top:74px;left:0;right:0;font-size:38px;font-weight:900" id="watchTime">14:32</div>
+<div style="position:absolute;top:118px;left:0;right:0;font-size:11px;color:#aaa" id="watchDate">Thu 26 Nov</div>
+<div style="position:absolute;bottom:42px;left:10px;right:10px;display:flex;gap:6px;justify-content:center">
+<div onclick="window.open('https://www.okx.com/trade-spot/pi-usdt','_blank')" style="background:#6b2f9b;padding:6px 8px;border-radius:10px;flex:1;cursor:pointer"><div style="font-size:9px;color:#ddd">🟣 Pi</div><div style="font-size:13px;font-weight:bold" id="piPrice">$0.42</div></div>
+<div onclick="window.open('https://www.okx.com/trade-spot/btc-usdt','_blank')" style="background:#1a1a1a;border:1px solid #333;padding:6px 8px;border-radius:10px;flex:1;cursor:pointer"><div style="font-size:9px;color:#ddd">₿ BTC / OKX</div><div style="font-size:13px;font-weight:bold;color:#00ff88" id="btcPrice">--</div></div>
+<div onclick="window.open('https://www.okx.com/trade-spot/eth-usdt','_blank')" style="background:#1a1a1a;border:1px solid #333;padding:6px 8px;border-radius:10px;flex:1;cursor:pointer"><div style="font-size:9px;color:#ddd">Ξ ETH / OKX</div><div style="font-size:13px;font-weight:bold;color:#00c3ff" id="ethPrice">--</div></div>
 </div>
-
-<!-- ===== للشركات - أعلن عندنا ===== -->
-<div class="panel">
-<h2>📢 للشركات - أعلن عندنا</h2>
-<p style="font-size:13px;color:#555">اربط كل صفحاتك، واختار الكومنتات تروح على أنهي منصة</p>
-
-<div style="text-align:center;margin-bottom:10px">
-<img id="compLogoPreview" src="https://via.placeholder.com/90x90?text=LOGO" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #ddd"><br>
-<input type="file" id="compLogoFile" accept="image/*" onchange="previewLogo(this)" style="margin-top:6px"><br>
-<small style="color:#888">ارفع لوجو الشركة هنا</small>
-</div>
-
-<input id="compName" placeholder="اسم الشركة - مثال: Coca-Cola" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
-<input id="compAdImg" placeholder="لينك صورة / فيديو الاعلان اللي هيظهر 2 دقيقة" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px">
-
-<h3 style="font-size:14px;margin:5px 0">🔗 اربط صفحاتك - اختار اللي عايز الكومنتات تروح عليه:</h3>
-<div style="display:flex;flex-direction:column;gap:8px">
-<div style="display:flex;gap:6px;align-items:center;background:#f0f7ff;padding:8px;border-radius:10px"><input type="checkbox" id="chk_fb" checked><b style="font-size:13px;width:90px">📘 فيسبوك</b><input id="link_fb" placeholder="لينك فيسبوك" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('fb')" style="padding:8px 10px;background:#1877F2;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#fff0f5;padding:8px;border-radius:10px"><input type="checkbox" id="chk_ig" checked><b style="font-size:13px;width:90px">📸 انستجرام</b><input id="link_ig" placeholder="لينك انستجرام" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('ig')" style="padding:8px 10px;background:#E1306C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#f0f0f0;padding:8px;border-radius:10px"><input type="checkbox" id="chk_tk"><b style="font-size:13px;width:90px">🎵 تيك توك</b><input id="link_tk" placeholder="لينك تيك توك" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('tk')" style="padding:8px 10px;background:#000;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#f0f0f0;padding:8px;border-radius:10px"><input type="checkbox" id="chk_x"><b style="font-size:13px;width:90px">𝕏 تويتر</b><input id="link_x" placeholder="لينك X" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('x')" style="padding:8px 10px;background:#000;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#fff0f0;padding:8px;border-radius:10px"><input type="checkbox" id="chk_yt"><b style="font-size:13px;width:90px">▶️ يوتيوب</b><input id="link_yt" placeholder="لينك يوتيوب" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('yt')" style="padding:8px 10px;background:#FF0000;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#fffae0;padding:8px;border-radius:10px"><input type="checkbox" id="chk_snap"><b style="font-size:13px;width:90px">👻 سناب شات</b><input id="link_snap" placeholder="لينك سناب" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('snap')" style="padding:8px 10px;background:#FFFC00;color:#000;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#eef6ff;padding:8px;border-radius:10px"><input type="checkbox" id="chk_li"><b style="font-size:13px;width:90px">💼 لينكد ان</b><input id="link_li" placeholder="لينك لينكد ان" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('li')" style="padding:8px 10px;background:#0A66C2;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-<div style="display:flex;gap:6px;align-items:center;background:#eaffef;padding:8px;border-radius:10px"><input type="checkbox" id="chk_wa"><b style="font-size:13px;width:90px">💬 واتساب</b><input id="link_wa" placeholder="رقم واتساب" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="connectPlatform('wa')" style="padding:8px 10px;background:#25D366;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px">ربط</button></div>
-</div>
-
-<div id="connectedPageBox" style="display:none;background:#e7f3ff;border:1px solid #1877F2;padding:10px;border-radius:10px;font-size:13px;margin-top:10px">✅ الصفحات المربوطة: <b id="connectedPageName">-</b></div>
-<button onclick="connectFBPage()" style="width:100%;padding:12px;background:#187
+<div style="position:absolute;bottom:16px;left:0;right:0;font-size:9px;color:#
