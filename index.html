@@ -3,157 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIGO Smartwatch x Pi | ساعة رياضية شبابية</title>
+<title>BIGO Smartwatch</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a12;color:#fff;text-align:center;padding-bottom:40px}
-header{padding:30px 20px;background:linear-gradient(135deg,#6a00ff,#ff0080,#ffcc00)}
-header h1{font-size:30px}
-header p{margin-top:8px}
-.watch-box{margin:25px auto;width:230px;height:280px;background:linear-gradient(180deg,#1a1a2e,#000);border:8px solid #ffcc00;border-radius:95px;position:relative;box-shadow:0 0 35px #6a00ff;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.watch-box .top-row{display:flex;gap:8px;align-items:center}
-.pi{font-size:55px;color:#ffcc00;font-weight:bold}
-.ad-mini{width:38px;height:38px;background:#fff;color:#000;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #00ff88}
-.time{font-size:30px;margin-top:5px}
-.battery{margin-top:8px;background:#222;padding:5px 12px;border-radius:20px;font-size:14px}
-.battery b{color:#00ff88}
-.name{font-size:13px;color:#ffcc00;margin-top:6px}
-.section{margin:20px 15px;background:#1e1e30;border-radius:20px;padding:20px;text-align:right}
-.section h2{color:#ffcc00;text-align:center;margin-bottom:12px}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.card{background:#2a2a45;padding:13px;border-radius:14px;width:140px;text-align:center;font-size:14px}
-.card b{display:block;margin-bottom:4px}
-.pi-price{font-size:36px;color:#00ff88;margin:10px 0;text-align:center}
-.okx-btn{display:inline-block;background:#fff;color:#000;padding:10px 25px;border-radius:20px;text-decoration:none;font-weight:bold}
-.coin{background:#222244;padding:12px;border-radius:14px;width:135px;text-align:center}
-.note{background:#2b2b00;border:1px dashed #ffcc00;padding:15px;border-radius:15px;font-size:14px;line-height:1.8;text-align:right}
-.btn{display:inline-block;background:#ff0080;color:#fff;padding:15px 35px;border-radius:30px;font-size:19px;text-decoration:none;font-weight:bold;margin-top:20px}
-.small{font-size:12px;opacity:.6;margin-top:10px}
+* { margin:0; padding:0; box-sizing:border-box; font-family: sans-serif; }
+body { min-height:100vh; background: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200') center/cover no-repeat; display:flex; align-items:center; justify-content:center; padding:20px; }
+body::before { content:''; position:fixed; inset:0; background: rgba(0,0,0,0.65); }
+.card { position:relative; z-index:1; background: rgba(255,255,255,0.95); border-radius:24px; padding:25px; text-align:center; max-width:380px; width:100%; }
+h1 { font-size:22px; margin-bottom:5px; }
+p { color:#666; font-size:14px; margin-bottom:15px; }
+.watch { width:260px; height:260px; margin:0 auto 15px; border-radius:50%; background:#111; border:10px solid #222; box-shadow:0 0 0 4px #00d2ff, 0 15px 30px rgba(0,0,0,0.4); position:relative; color:white; }
+.watch-face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+#clock { font-size:42px; font-weight:bold; letter-spacing:2px; }
+#date { font-size:14px; color:#00d2ff; margin-top:5px; }
+#utc { font-size:12px; color:#aaa; margin-top:8px; }
+.dot { width:10px; height:10px; background:#00d2ff; border-radius:50%; margin-top:10px; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity:0.2; } }
+
+/* منطقة الشعارات */
+.logos { display:flex; justify-content:center; align-items:center; gap:15px; margin:10px 0; background:#fff; padding:10px; border-radius:14px; border:1px solid #eee; }
+.logo-box { text-align:center; }
+.logo-box small { display:block; font-size:11px; color:#888; margin-top:4px; }
+
+/* العلم بيرفرف */
+.flag {
+  width:110px; height:60px;
+  background:#F40000;
+  color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family: 'Brush Script MT', cursive;
+  font-size:22px; font-weight:bold; font-style:italic;
+  border-radius:4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: wave 1.8s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes wave {
+  0%,100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); }
+  25% { transform: perspective(200px) rotateY(12deg) skewY(2deg); }
+  50% { transform: perspective(200px) rotateY(-8deg) skewY(-2deg); }
+  75% { transform: perspective(200px) rotateY(6deg) skewY(1deg); }
+}
+.pi-logo {
+  width:60px; height:60px; background:#ffbf00; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:32px; font-weight:bold; color:#6b2f9b;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  animation: float 2s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
+
+.price { background:#f0f9ff; padding:12px; border-radius:14px; font-size:18px; font-weight:bold; margin:10px 0; }
+.price span { color:#0a7cff; }
+.btn { display:block; background:#000; color:#fff; padding:13px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:10px; }
 </style>
 </head>
 <body>
-<header>
-<h1>BIGO Smartwatch x Pi π</h1>
-<p>ساعة شبابية رياضية - شكل عصري - مربوطة بأسعار العملات</p>
-</header>
+<div class="card">
+  <h1>BIGO Smartwatch ⌚</h1>
+  <p>ساعتك الرياضية الذكية - بتوقيت العالم</p>
 
-<!-- شكل الساعة -->
-<div class="watch-box">
-<div class="top-row">
-<div class="pi">π</div>
-<div class="ad-mini">YOUR<br>LOGO</div>
-</div>
-<div class="time">12:45</div>
-<div class="battery">🔋 البطارية: <b>87%</b> - تكفي 10 أيام</div>
-<div class="name">BIGO • PI WATCH • SPORT</div>
-</div>
+  <div class="watch">
+    <div class="watch-face">
+      <div id="clock">00:00:00</div>
+      <div id="date">--</div>
+      <div id="utc">UTC - التوقيت العالمي</div>
+      <div class="dot"></div>
+    </div>
+  </div>
 
-<!-- سعر Pi -->
-<div class="section" style="text-align:center">
-<h2>سعر عملة Pi بالدولار</h2>
-<div class="pi-price">$ <span id="piPrice">--</span></div>
-<a class="okx-btn" href="https://www.okx.com/trade-spot/pi-usdt" target="_blank">شاهد Pi على OKX ↗</a>
-<h3 style="margin-top:18px">عملات أخرى</h3>
-<div class="grid" style="margin-top:10px">
-<div class="coin"><b>Pi π</b><span id="c-pi">-- $</span></div>
-<div class="coin"><b>Bitcoin ₿</b><span id="c-btc">-- $</span></div>
-<div class="coin"><b>Ethereum Ξ</b><span id="c-eth">-- $</span></div>
-<div class="coin"><b>USDT ₮</b><span id="c-usdt">-- $</span></div>
-<div class="coin"><b>SOL ◎</b><span id="c-sol">-- $</span></div>
-</div>
-</div>
+  <!-- الشعارات -->
+  <div class="logos">
+    <div class="logo-box">
+      <div class="flag">Coca-Cola</div>
+      <small>شريك رسمي</small>
+    </div>
+    <div style="font-size:22px; color:#ccc;">×</div>
+    <div class="logo-box">
+      <div class="pi-logo">π</div>
+      <small>الدفع بـ Pi</small>
+    </div>
+  </div>
 
-<!-- كل خصائص الساعة الرياضية -->
-<div class="section">
-<h2>⌚ كل خصائص الساعة الرياضية</h2>
-<div class="grid">
-<div class="card"><b>❤️ نبض القلب</b>قياس 24 ساعة + تنبيه</div>
-<div class="card"><b>🩸 أكسجين الدم SpO2</b>قياس فوري</div>
-<div class="card"><b>😴 تتبع النوم</b>عميق / خفيف / REM</div>
-<div class="card"><b>🔥 سعرات حرارية</b>حساب يومي دقيق</div>
-<div class="card"><b>📊 ضغط الدم</b>متابعة صحية</div>
-<div class="card"><b>🌡️ درجة الحرارة</b>الجسم والجو</div>
-<div class="card"><b>📱 إشعارات</b>واتساب - بيجو - فيسبوك</div>
-<div class="card"><b>📞 مكالمات</b>رد ورفض من الساعة</div>
-<div class="card"><b>🎵 موسيقى</b>تحكم كامل</div>
-<div class="card"><b>💧 ضد الماء IP68</b>سباحة ومطر</div>
-<div class="card"><b>🔋 بطارية 10 أيام</b><span id="bat2">87%</span> - شحن سريع</div>
-<div class="card"><b>📍 GPS</b>تتبع المسار بدقة</div>
-<div class="card"><b>⏰ منبه / ستوب ووتش</b>مؤقت رياضي</div>
-<div class="card"><b>🔦 كشاف / بحث عن الهاتف</b>Find My Phone</div>
+  <div class="price">سعر Pi الآن: <span>0.054625 $</span></div>
+  <a class="btn" href="#">اطلب الآن</a>
 </div>
-</div>
-
-<!-- الأوضاع الرياضية كلها -->
-<div class="section">
-<h2>🏃 كل الأوضاع الرياضية</h2>
-<div class="grid">
-<div class="card">🏃‍♂️ جري</div>
-<div class="card">🚶 مشي</div>
-<div class="card">🚴 دراجات</div>
-<div class="card">🏊 سباحة</div>
-<div class="card">⚽ كرة قدم</div>
-<div class="card">🏀 كرة سلة</div>
-<div class="card">🎾 تنس</div>
-<div class="card">🏋️ جيم / رفع أثقال</div>
-<div class="card">🧘 يوجا</div>
-<div class="card">🥊 بوكس / MMA</div>
-<div class="card">⛷️ تزلج</div>
-<div class="card">🥾 تسلق / هايكنج</div>
-<div class="card">💃 رقص / زومبا</div>
-<div class="card">🏓 بينج بونج</div>
-<div class="card">🏸 ريشة</div>
-<div class="card">+100 وضع رياضي</div>
-</div>
-</div>
-
-<!-- واجهات الساعة - الاستور -->
-<div class="section">
-<h2>🎨 متجر واجهات الساعة - Watch Faces Store</h2>
-<div class="note">
-<b>فكرة مهمة للمطورين والمصممين:</b><br>
-• أي حد يقدر يصمم واجهة للساعة ويرفعها على الاستور الخاص بينا<br>
-• الواجهة تتباع للمستخدمين بسعر أنت تحدده<br>
-• <b>نتشارك معاك بنسبة في السعر</b> - مثلا: 70% ليك / 30% للمنصة<br>
-• كل ما واجهتك تتباع أكتر، تكسب أكتر<br>
-• ارفع واجهتك دلوقتي وابدأ تكسب من تصميمك
-<br><br>
-<a href="https://wa.me/201000000000" style="color:#ffcc00;font-weight:bold">ارفع واجهتك الآن على واتساب ↗</a>
-</div>
-</div>
-
-<!-- الإعلان على الساعة -->
-<div class="section">
-<h2>📢 إعلان على الساعة - لوجو شركتك جنب Pi</h2>
-<div class="note">
-<b>فرصة للشركات والبراندات:</b><br>
-• تقدر تحط <b>لوجو شركتك بحجم صغير</b> على واجهة الساعة جنب عملة Pi π<br>
-• اللوجو بيظهر للمستخدم طول اليوم - دعاية مستمرة<br>
-• أسعار الإعلان بالشهر أو بالسنة - حسب مكان اللوجو وحجمه<br>
-• أماكن متاحة: جنب Pi - أسفل الشاشة - شاشة القفل<br>
-• احجز مكانك قبل ما الأماكن تخلص
-<br><br>
-<a href="https://wa.me/201000000000" style="color:#00ff88;font-weight:bold">احجز إعلانك الآن ↗</a>
-</div>
-</div>
-
-<a class="btn" href="https://wa.me/201000000000">اطلب الساعة الآن</a>
-<p class="small">الأسعار للعرض فقط - تأكد من السعر على OKX قبل الشراء</p>
 
 <script>
-async function loadPrices(){
-  try{
-    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pi-network,bitcoin,ethereum,tether,solana&vs_currencies=usd');
-    const d = await res.json();
-    document.getElementById('piPrice').textContent = d['pi-network']?.usd || '--';
-    document.getElementById('c-pi').textContent = (d['pi-network']?.usd || '--') + ' $';
-    document.getElementById('c-btc').textContent = (d['bitcoin']?.usd || '--') + ' $';
-    document.getElementById('c-eth').textContent = (d['ethereum']?.usd || '--') + ' $';
-    document.getElementById('c-usdt').textContent = (d['tether']?.usd || '--') + ' $';
-    document.getElementById('c-sol').textContent = (d['solana']?.usd || '--') + ' $';
-  }catch(e){ document.getElementById('piPrice').textContent = 'افتح OKX'; }
+function updateClock(){
+  const now = new Date();
+  let h = String(now.getUTCHours()).padStart(2,'0');
+  let m = String(now.getUTCMinutes()).padStart(2,'0');
+  let s = String(now.getUTCSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m + ':' + s;
+  document.getElementById('date').textContent = now.toUTCString().slice(0,16);
 }
-loadPrices(); setInterval(loadPrices, 30000);
+updateClock();
+setInterval(updateClock, 1000);
 </script>
 </body>
 </html>
