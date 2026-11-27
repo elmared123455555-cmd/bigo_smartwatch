@@ -32,4 +32,184 @@ button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inhe
 <div style="position:absolute;bottom:52px;left:50%;transform:translateX(-50%);background:#6b2f9b;padding:4px 10px;border-radius:10px;font-size:11px">BTC $<span id="liveBTC">--</span> • ETH $<span id="liveETH">--</span> • OKX</div>
 <div style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.15);padding:4px 8px;border-radius:10px;font-size:11px">👟 <span id="liveSteps">8,450</span> • 🔥 <span id="liveKcal">420</span> kcal • <span id="liveDist">5.2 km</span></div>
 </div>
-<button onclick="showSec('faces')" style="padding:11px 22px;background:#fff;color:#000;border:none;border-radius:20px;font-weight:bold">
+<button onclick="showSec('faces')" style="padding:11px 22px;background:#fff;color:#000;border:none;border-radius:20px;font-weight:bold">🛒 اشتري واجهة</button>
+<button onclick="loginPi()" style="padding:11px 22px;background:#6b2f9b;color:#fff;border:none;border-radius:20px;font-weight:bold;margin-right:6px">🔑 Login with Pi</button>
+<p id="piUser" style="font-size:12px;color:#00ff88"></p>
+</div>
+<div class="panel"><h3>📈 أسعار OKX Live</h3><p>Pi: $<span id="piPrice2">--</span> | BTC: $<span id="btc2">--</span> | ETH: $<span id="eth2">--</span></p><p style="font-size:11px;color:#888">تتحدث كل 30 ثانية من OKX</p></div>
+</div>
+
+<!-- ===== 2. متجر الواجهات ===== -->
+<div id="sec-faces" class="sec">
+<div class="panel"><h2>🎨 متجر الواجهات</h2>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button onclick="filterFaces('all',this)" class="catBtn active" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">الكل</button>
+<button onclick="filterFaces('gym',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">🏋️ جيم</button>
+<button onclick="filterFaces('luxury',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">💎 فاخرة</button>
+<button onclick="filterFaces('sport',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">⚽ رياضية</button>
+<button onclick="filterFaces('classic',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">⌚ كلاسيك</button>
+<button onclick="filterFaces('advertiser',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">🥤 معلنين</button>
+<button onclick="filterFaces('women',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">👩 للنساء</button>
+<button onclick="filterFaces('kids',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">🧒 للأطفال</button>
+<button onclick="filterFaces('dev',this)" class="catBtn" style="background:#eee;border:none;padding:8px 14px;border-radius:20px;font-size:12px">👨‍💻 مطورين</button>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px"><button onclick="filterFaces('free',this)" class="catBtn" style="background:#e8f5e9;border:none;padding:8px 14px;border-radius:20px;font-size:12px">🆓 مجانية</button><button onclick="filterFaces('paid',this)" class="catBtn" style="background:#fff3e0;border:none;padding:8px 14px;border-radius:20px;font-size:12px">💰 مدفوعة</button></div>
+<div id="facesGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+</div>
+</div>
+
+<!-- ===== 3. المطورين ===== -->
+<div id="sec-dev" class="sec">
+<div class="panel" style="border:2px solid #00a651;text-align:center">
+<h2 style="color:#00a651">👨‍💻 للمطورين - ارفع واجهتك</h2>
+<p style="font-size:13px;color:#555">صمم • ارفع • اكسب Pi</p>
+<div style="background:#e8f5e9;padding:12px;border-radius:12px;font-weight:bold">70% ليك من كل بيعة / 30% لصاحب الابليكيشن</div>
+<div style="display:flex;gap:8px;text-align:center;margin:12px 0"><div style="flex:1;background:#e8f5e9;padding:10px;border-radius:12px">🎨<br><b>صمم</b></div><div style="flex:1;background:#e3f2fd;padding:10px;border-radius:12px">📤<br><b>ارفع</b></div><div style="flex:1;background:#fff3e0;padding:10px;border-radius:12px">🟣<br><b>اكسب Pi</b></div></div>
+<div style="background:#f8f8f8;border-radius:14px;padding:14px;text-align:right">
+<input id="devName" placeholder="اسمك كمطور" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<input id="devWallet" placeholder="محفظة Pi بتاعتك" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<input id="devFaceName" placeholder="اسم الواجهة" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<input id="devFacePrice" placeholder="سعرها بـ Pi - مثال: 3 Pi" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<select id="devFaceCat" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><option value="gym">🏋️ جيم</option><option value="luxury">💎 فاخرة</option><option value="sport">⚽ رياضية</option><option value="classic">⌚ كلاسيك</option><option value="women">👩 للنساء</option><option value="kids">🧒 للأطفال</option></select>
+<label style="font-size:12px">📸 صورة الواجهة:</label><input type="file" id="devFaceImg" accept="image/*" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:10px;margin:6px 0;background:#fff">
+<img id="devPreview" style="display:none;width:100%;border-radius:12px;margin-bottom:8px">
+<p style="font-size:11px;color:#888">✅ هينزل فيها تلقائيا: شعار المعلن + Pi + أسعار OKX + البطارية والمسافة والنبض - انت بس بتصمم الشكل والألوان والأماكن</p>
+<button onclick="submitDevFace()" style="width:100%;padding:12px;background:#00a651;color:#fff;border:none;border-radius:12px;font-weight:bold">📤 ابعت للمراجعة</button>
+<p id="devMsg" style="font-size:12px;color:green;display:none;margin-top:8px;text-align:center"></p>
+</div>
+<h3>🔥 واجهات المطورين</h3><div id="devFacesGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><p id="noDevFaces" style="font-size:12px;color:#999">لسه مفيش واجهات مطورين - كن أول واحد 🎨</p>
+</div>
+</div>
+
+<!-- ===== 4. الشركات ===== -->
+<div id="sec-adv" class="sec">
+<div class="panel" style="border:2px solid #6b2f9b;text-align:center">
+<h2 style="color:#6b2f9b">📢 للشركات - أعلن عندنا</h2>
+<p style="font-size:13px;color:#555">شعارك صغير جنب Pi جوة الساعة + اعلانك قدام كل المستخدمين</p>
+<div style="background:#f8f0ff;border:1px solid #e8d5ff;padding:10px;border-radius:12px;font-size:12px">✨ شوف شكل شركتك هنا: مثال Coca-Cola - شعارها جوة الساعة، واعلانها قدام كل المستخدمين. <b>شركتك تقدر تبقى هنا.</b></div>
+<h3 style="color:#E61A27">🥤 مثال: Coca-Cola</h3>
+<p style="font-size:13px">اتفرج على الاعلان 2 دقيقة + سيب كومنت = خد واجهة Coca-Cola ببلاش</p>
+<div style="background:#000;border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;color:#fff">▶️ فيديو اعلان Coca-Cola (مثال)</div>
+<textarea id="userComment" placeholder="اكتب كومنتك هنا..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:10px"></textarea>
+<button onclick="sendComment()" style="width:100%;padding:12px;background:#E61A27;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:8px">💬 ابعت الكومنت وخد الواجهة ببلاش</button><p id="commentMsg" style="font-size:12px;color:green;display:none"></p>
+<div style="background:#f8f0ff;border-radius:14px;padding:14px;margin-top:14px;text-align:right">
+<h3>🏢 شركتك عايزة تعلن؟</h3>
+<input id="compLogoFile" type="file" accept="image/*" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;background:#fff">
+<input id="newCompName" placeholder="اسم شركتك" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<input id="newCompLink" placeholder="لينك صفحة الفيسبوك / الانستجرام" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<input id="newCompPhone" placeholder="رقم الواتساب" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px">
+<p style="font-size:12px">🔗 اربط صفحاتك - اختار الكومنتات تروح على أنهي منصة:</p>
+<label><input type="checkbox" id="chk_fb" checked> 📘 فيسبوك</label> <label><input type="checkbox" id="chk_ig" checked> 📸 انستجرام</label><br>
+<label><input type="checkbox" id="chk_tk"> 🎵 تيك توك</label> <label><input type="checkbox" id="chk_x"> 𝕏 X</label><br>
+<label><input type="checkbox" id="chk_yt"> ▶️ يوتيوب</label> <label><input type="checkbox" id="chk_snap"> 👻 سناب</label><br>
+<label><input type="checkbox" id="chk_li"> 💼 لينكد ان</label> <label><input type="checkbox" id="chk_wa"> 💬 واتساب</label>
+<button onclick="registerAdvertiser()" style="width:100%;padding:12px;background:#6b2f9b;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:10px">📩 سجل شركتي كمعلن</button><p id="registerMsg" style="font-size:12px;color:green;display:none;margin-top:8px;text-align:center"></p>
+</div>
+</div>
+<div class="panel"><h2>📊 لوحة تحكم المعلنين - مثال Coca-Cola</h2><div style="display:flex;gap:8px;text-align:center"><div style="flex:1;background:#000;color:#fff;padding:12px;border-radius:12px"><div id="dashViews" style="font-size:20px;font-weight:900">0</div><div style="font-size:11px">مشاهدة</div></div><div style="flex:1;background:#E61A27;color:#fff;padding:12px;border-radius:12px"><div id="dashComments" style="font-size:20px;font-weight:900">0</div><div style="font-size:11px">كومنت</div></div><div style="flex:1;background:#00a651;color:#fff;padding:12px;border-radius:12px"><div id="dashSales" style="font-size:20px;font-weight:900">0</div><div style="font-size:11px">واجهة اتباعت</div></div></div><div id="commentsList" style="margin-top:10px"></div></div>
+</div>
+
+<!-- ===== 5. الرياضة والصحة ===== -->
+<div id="sec-sport" class="sec">
+<div class="panel"><h2>🏃 الرياضة والصحة</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">❤️ نبض القلب<br><b>72 bpm</b><br><small>قياس 24 ساعة</small></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">🩸 SpO2<br><b>98%</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">😴 النوم<br><b>7.5 ساعة</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">🔥 سعرات<br><b>420 kcal</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">📊 ضغط الدم<br><b>120/80</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">🔋 بطارية<br><b>87% - 10 أيام</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">📍 GPS<br><b>تتبع المسار</b></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:12px">💧 IP68<br><b>ضد الماء</b></div>
+</div>
+<h3>🏃 كل الأوضاع الرياضية</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🏃 جري</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🚶 مشي</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🚴 دراجات</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🏊 سباحة</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">⚽ كرة قدم</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🏀 سلة</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🏋️ جيم</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🧘 يوجا</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">🥊 بوكس</span><span style="background:#eee;padding:6px 10px;border-radius:20px;font-size:12px">+100 وضع</span></div>
+</div>
+</div>
+
+<!-- ===== 6. حسابي ===== -->
+<div id="sec-account" class="sec">
+<div class="panel" style="text-align:center"><h2>👤 حسابي + محفظتي</h2>
+<button onclick="loginPi()" style="width:100%;padding:12px;background:#6b2f9b;color:#fff;border:none;border-radius:12px;font-weight:bold">🔑 Login with Pi</button>
+<p id="accountInfo" style="font-size:13px">سجل دخول بـ Pi عشان تشوف واجهاتك وارباحك</p>
+<div style="display:flex;gap:8px;text-align:center"><div style="flex:1;background:#f8f0ff;padding:12px;border-radius:12px"><div id="myFacesCount" style="font-size:20px;font-weight:900">0</div><div style="font-size:11px">واجهة اشتريتها</div></div><div style="flex:1;background:#e8f5e9;padding:12px;border-radius:12px"><div id="myEarnings" style="font-size:20px;font-weight:900">0 Pi</div><div style="font-size:11px">ارباحي كمطور</div></div></div>
+<div id="myFacesList" style="margin-top:10px"></div>
+</div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="nav">
+<button onclick="showSec('home',this)" class="active">🏠<br>الرئيسية</button>
+<button onclick="showSec('faces',this)">🎨<br>الواجهات</button>
+<button onclick="showSec('dev',this)">👨‍💻<br>مطورين</button>
+<button onclick="showSec('adv',this)">📢<br>شركات</button>
+<button onclick="showSec('sport',this)">🏃<br>رياضة</button>
+<button onclick="showSec('account',this)">👤<br>حسابي</button>
+</div>
+
+<!-- ===== لوحة تحكمك - مخفية ===== -->
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;overflow-y:auto;padding:12px"><div style="background:#fff;max-width:560px;margin:auto;border-radius:20px;padding:16px">
+<div id="adminLogin"><h2>🔐 لوحة تحكم صاحب البرنامج</h2><input id="adminPass" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:10px 0"><button onclick="checkAdmin()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:bold">دخول</button><button onclick="closeAdmin()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:8px">إلغاء</button></div>
+<div id="adminPanel" style="display:none">
+<h2>👑 لوحة تحكم BIGO</h2>
+<div style="display:flex;gap:8px;text-align:center"><div style="flex:1;background:#000;color:#fff;padding:12px;border-radius:12px"><div id="admFaces">0</div><div style="font-size:11px">واجهة</div></div><div style="flex:1;background:#6b2f9b;color:#fff;padding:12px;border-radius:12px"><div id="admAdv">0</div><div style="font-size:11px">معلن</div></div><div style="flex:1;background:#00a651;color:#fff;padding:12px;border-radius:12px"><div id="admComments">0</div><div style="font-size:11px">كومنت</div></div></div>
+<div style="background:#f8f8f8;padding:12px;border-radius:14px;margin-top:12px"><h3>📝 انشر واجهة جديدة</h3><input id="newFaceName" placeholder="اسم الواجهة" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><input id="newFacePrice" placeholder="السعر بـ Pi - مثال: 2 Pi" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><select id="newFaceCat" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><option value="gym">🏋️ جيم</option><option value="luxury">💎 فاخرة</option><option value="sport">⚽ رياضية</option><option value="classic">⌚ كلاسيك</option><option value="advertiser">🥤 معلنين</option><option value="women">👩 للنساء</option><option value="kids">🧒 للأطفال</option></select><button onclick="publishFace()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:bold">🚀 انشر في المتجر</button></div>
+<h3>👨‍💻 واجهات المطورين - مستنية موافقتك</h3><div id="adminDevPending"></div>
+<h3>📢 المعلنين اللي طلبوا</h3><div id="adminAdvList"></div>
+<h3>⌚ الواجهات الحالية</h3><div id="adminFacesList"></div>
+<button onclick="closeAdmin()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:10px">إغلاق</button>
+</div></div></div>
+
+<script>
+const ADMIN_PASS='bigo123';
+Pi.init({version:"2.0", sandbox:true});
+function loginPi(){ Pi.authenticate(['username','payments'], function(auth){ document.getElementById('piUser').innerText="Welcome @"+auth.user.username; document.getElementById('accountInfo').innerText="أهلا @"+auth.user.username+" - محفظتك مربوطة ✅"; }, function(err){ alert("Login failed"); }); }
+function showSec(id,btn){ document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active')); document.getElementById('sec-'+id).classList.add('active'); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); window.scrollTo(0,0); }
+let faces=[
+{face:'Bigo X1 - Gym Pro',price:'2 Pi',cat:'gym',type:'paid',img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Luxury Black',price:'5 Pi',cat:'luxury',type:'paid',img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Sport',price:'2 Pi',cat:'sport',type:'paid',img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Classic',price:'2 Pi',cat:'classic',type:'paid',img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Coca-Cola',price:'مجاني بالكومنت',cat:'advertiser',type:'free',isAd:true,img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Pink Lady',price:'3 Pi',cat:'women',type:'paid',img:'bigo-x1-hero.jpg'},
+{face:'Bigo X1 - Kids Fun',price:'1 Pi',cat:'kids',type:'paid',img:'bigo-x1-hero.jpg'},
+];
+let myFaces=[]; let devImgTemp='';
+let currentFilter='all';
+function filterFaces(cat,btn){ currentFilter=cat; document.querySelectorAll('.catBtn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); renderFaces(); }
+function renderFaces(){
+let list=faces;
+if(currentFilter!=='all'){
+if(currentFilter==='free') list=list.filter(f=>f.type==='free');
+else if(currentFilter==='paid') list=list.filter(f=>f.type==='paid');
+else if(currentFilter==='dev') list=list.filter(f=>f.fromDev);
+else list=list.filter(f=>f.cat===currentFilter);
+}
+document.getElementById('facesGrid').innerHTML=list.map((f,i)=>`<div class="faceCard"><img src="${f.img}" onerror="this.src='https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400'" style="width:100%;height:140px;object-fit:cover"><div style="padding:10px;text-align:center"><b style="font-size:13px">${f.face}</b><br>${f.dev?`<small style="color:#00a651">بواسطة: ${f.dev}</small><br>`:''}<span style="color:#6b2f9b;font-weight:bold">${f.price}</span><br><small style="color:#888">${f.type==='free'?'🆓 مجانية - اعلان + كومنت':'💰 مدفوعة بـ Pi'}</small><br><button onclick="buyFace('${f.face}','${f.price}')" style="margin-top:8px;padding:8px 16px;background:#000;color:#fff;border:none;border-radius:20px">اشتري بـ Pi</button></div></div>`).join('')||'<p style="color:#999">مفيش واجهات في القسم ده لسه</p>';
+}
+function buyFace(name,price){ alert('✅ اشتريت '+name+' بـ '+price+'\nالدفع بـ Pi SDK'); myFaces.push({name,price}); document.getElementById('myFacesCount').textContent=myFaces.length; document.getElementById('myFacesList').innerHTML=myFaces.map(x=>`<div style="background:#f9f9f9;padding:8px;border-radius:10px;margin-bottom:6px">⌚ ${x.name} - ${x.price}</div>`).join(''); }
+function sendComment(){ let t=document.getElementById('userComment').value.trim(); if(t.length<2){alert('اكتب كومنت');return;} let list=JSON.parse(localStorage.getItem('bigo_comments')||'[]'); list.push({text:t,date:new Date().toLocaleString('ar-EG')}); localStorage.setItem('bigo_comments',JSON.stringify(list)); document.getElementById('commentMsg').style.display='block'; document.getElementById('commentMsg').textContent='✅ كومنتك اتبعت! خدت واجهة Coca-Cola ببلاش 🎉'; document.getElementById('userComment').value=''; refreshDashboard(); }
+function registerAdvertiser(){ let name=document.getElementById('newCompName').value.trim(); let link=document.getElementById('newCompLink').value.trim(); let phone=document.getElementById('newCompPhone').value.trim(); if(name.length<2){alert('اكتب اسم شركتك');return;} let list=JSON.parse(localStorage.getItem('bigo_advertisers')||'[]'); list.push({name,link,phone,date:new Date().toLocaleString('ar-EG')}); localStorage.setItem('bigo_advertisers',JSON.stringify(list)); document.getElementById('registerMsg').style.display='block'; document.getElementById('registerMsg').textContent='✅ تم حجز مكان '+name+'! فريق المعلنين هيتواصل معاك على '+phone; document.getElementById('newCompName').value=''; document.getElementById('newCompLink').value=''; document.getElementById('newCompPhone').value=''; refreshDashboard(); }
+function refreshDashboard(){ let c=JSON.parse(localStorage.getItem('bigo_comments')||'[]'); document.getElementById('dashComments').textContent=c.length; document.getElementById('dashViews').textContent=1240+c.length*12; document.getElementById('dashSales').textContent=c.length; document.getElementById('commentsList').innerHTML=c.slice(-5).reverse().map(x=>`<div style="background:#f9f9f9;padding:8px;border-radius:10px;margin-bottom:6px;font-size:13px">💬 ${x.text}<br><small style="color:#999">${x.date}</small></div>`).join('')||'<p style="color:#999;font-size:13px">لسه مفيش كومنتات</p>'; }
+document.getElementById('devFaceImg')?.addEventListener('change',function(){ let f=this.files[0]; if(!f)return; let r=new FileReader(); r.onload=e=>{devImgTemp=e.target.result; let img=document.getElementById('devPreview'); img.src=devImgTemp; img.style.display='block';}; r.readAsDataURL(f); });
+function submitDevFace(){ let name=document.getElementById('devName').value.trim(); let wallet=document.getElementById('devWallet').value.trim(); let face=document.getElementById('devFaceName').value.trim(); let price=document.getElementById('devFacePrice').value.trim()||'2 Pi'; let cat=document.getElementById('devFaceCat').value; if(name.length<2||face.length<2){alert('اكتب اسمك واسم الواجهة');return;} if(!devImgTemp){alert('ارفع صورة الواجهة');return;} let pending=JSON.parse(localStorage.getItem('bigo_dev_pending')||'[]'); pending.push({dev:name,wallet,face,price,cat,img:devImgTemp,date:new Date().toLocaleString('ar-EG')}); localStorage.setItem('bigo_dev_pending',JSON.stringify(pending)); document.getElementById('devMsg').style.display='block'; document.getElementById('devMsg').textContent='✅ اتبعتت! واجهتك "'+face+'" راحت للمراجعة، لو اتقبلت هتنزل وتاخد 70% من كل بيعة'; document.getElementById('devName').value=''; document.getElementById('devWallet').value=''; document.getElementById('devFaceName').value=''; document.getElementById('devFacePrice').value=''; document.getElementById('devPreview').style.display='none'; devImgTemp=''; renderDevFaces(); refreshAdmin(); }
+function renderDevFaces(){ let grid=document.getElementById('devFacesGrid'); let all=faces.filter(f=>f.fromDev); if(!all.length){document.getElementById('noDevFaces').style.display='block'; grid.innerHTML=''; return;} document.getElementById('noDevFaces').style.display='none'; grid.innerHTML=all.map(f=>`<div class="faceCard"><img src="${f.img}" style="width:100%;height:120px;object-fit:cover"><div style="padding:10px;text-align:center"><b style="font-size:13px">${f.face}</b><br><small style="color:#00a651">بواسطة: ${f.dev}</small><br><span style="color:#00a651;font-weight:bold">${f.price}</span><br><button onclick="buyFace('${f.face}','${f.price}')" style="margin-top:6px;padding:7px 14px;background:#00a651;color:#fff;border:none;border-radius:20px">اشتري بـ Pi</button></div></div>`).join(''); }
+function openAdmin(){document.getElementById('adminModal').style.display='block';}
+function closeAdmin(){document.getElementById('adminModal').style.display='none';}
+function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASS){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';refreshAdmin();}else alert('كلمة السر غلط'); }
+function refreshAdmin(){ let c=JSON.parse(localStorage.getItem('bigo_comments')||'[]'); let a=JSON.parse(localStorage.getItem('bigo_advertisers')||'[]'); document.getElementById('admFaces').textContent=faces.length; document.getElementById('admAdv').textContent=a.length; document.getElementById('admComments').textContent=c.length; document.getElementById('adminFacesList').innerHTML=faces.map((f,i)=>`<div style="display:flex;gap:8px;align-items:center;background:#f9f9f9;padding:8px;border-radius:10px;margin-bottom:6px"><img src="${f.img}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div style="flex:1"><b style="font-size:13px">${f.face}</b><br><small>${f.price}</small></div><button onclick="deleteFace(${i})" style="background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:8px">حذف</button></div>`).join(''); document.getElementById('adminAdvList').innerHTML=a.length?a.map(x=>`<div style="background:#f8f0ff;padding:10px;border-radius:10px;margin-bottom:6px"><b>${x.name}</b><br><small>${x.link} • ${x.phone} • ${x.date}</small></div>`).join(''):'<p style="color:#999;font-size:13px">لسه مفيش معلنين</p>'; let pending=JSON.parse(localStorage.getItem('bigo_dev_pending')||'[]'); document.getElementById('adminDevPending').innerHTML=pending.length?pending.map((p,i)=>`<div style="background:#e8f5e9;padding:10px;border-radius:10px;margin-bottom:8px"><img src="${p.img}" style="width:100%;height:100px;object-fit:cover;border-radius:8px"><b>${p.face} - ${p.price}</b><br><small>المطور: ${p.dev} • محفظة: ${p.wallet} • ${p.date}</small><br><div style="display:flex;gap:6px;margin-top:8px"><button onclick="approveDevFace(${i})" style="flex:1;padding:8px;background:#00a651;color:#fff;border:none;border-radius:10px;font-weight:bold">✅ اقبل وانشر</button><button onclick="rejectDevFace(${i})" style="flex:1;padding:8px;background:#ff4444;color:#fff;border:none;border-radius:10px">❌ ارفض</button></div></div>`).join(''):'<p style="color:#999;font-size:13px">مفيش واجهات مستنية</p>'; }
+function deleteFace(i){ if(confirm('تحذف الواجهة دي؟')){faces.splice(i,1);renderFaces();refreshAdmin();} }
+function approveDevFace(i){ let pending=JSON.parse(localStorage.getItem('bigo_dev_pending')||'[]'); let p=pending.splice(i,1)[0]; localStorage.setItem('bigo_dev_pending',JSON.stringify(pending)); faces.push({face:p.face,price:p.price,img:p.img,cat:p.cat,type:'paid',fromDev:true,dev:p.dev}); renderFaces(); renderDevFaces(); refreshAdmin(); alert('✅ اتقبلت! واجهة '+p.face+' نزلت في المتجر'); }
+function rejectDevFace(i){ let pending=JSON.parse(localStorage.getItem('bigo_dev_pending')||'[]'); pending.splice(i,1); localStorage.setItem('bigo_dev_pending',JSON.stringify(pending)); refreshAdmin(); alert('تم رفض الواجهة'); }
+function publishFace(){ let name=document.getElementById('newFaceName').value.trim(); if(!name){alert('اكتب اسم الواجهة');return;} faces.push({face:name,price:document.getElementById('newFacePrice').value.trim()||'2 Pi',cat:document.getElementById('newFaceCat').value,type:'paid',img:'bigo-x1-hero.jpg'}); renderFaces(); refreshAdmin(); document.getElementById('newFaceName').value=''; document.getElementById('newFacePrice').value=''; alert('✅ اتنشرت!'); closeAdmin(); }
+let secretTaps=0, lastTap=0;
+function secretAdminAccess(){ let now=Date.now(); if(now-lastTap>2000) secretTaps=0; lastTap=now; secretTaps++; if(secretTaps>=5){ secretTaps=0; let pass=prompt('🔐 دخل كلمة سر صاحب البرنامج:'); if(pass===ADMIN_PASS){ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block'; openAdmin(); refreshAdmin(); } else if(pass!==null){ alert('غلط'); } } }
+document.getElementById('liveTime')?.addEventListener('click', secretAdminAccess);
+if(window.location.search.includes('admin=bigo123')){ setTimeout(()=>{ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block'; openAdmin(); refreshAdmin(); },500); }
+setInterval(()=>{ let d=new Date(); document.getElementById('liveTime').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); },1000);
+async function loadOKX(){ try{ let r=await fetch('https://www.okx.com/api/v5/market/tickers?instType=SPOT'); let j=await r.json(); let t=j.data||[]; let b=t.find(x=>x.instId==='BTC-USDT'), e=t.find(x=>x.instId==='ETH-USDT'), p=t.find(x=>x.instId==='PI-USDT'); if(b){document.getElementById('liveBTC').textContent=Number(b.last).toLocaleString(); document.getElementById('btc2').textContent=Number(b.last).toLocaleString();} if(e){document.getElementById('liveETH').textContent=Number(e.last).toLocaleString(); document.getElementById('eth2').textContent=Number(e.last).toLocaleString();} if(p){document.getElementById('homePi').textContent=Number(p.last).toFixed(2); document.getElementById('piPrice2').textContent=Number(p.last).toFixed(2);} }catch(e){} }
+loadOKX(); setInterval(loadOKX,30000);
+renderFaces(); renderDevFaces(); refreshDashboard();
+</script>
+</body>
+</html>
